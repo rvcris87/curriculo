@@ -10,7 +10,7 @@ const pacotes = [
   {
     nome: "Essencial",
     para: "Para começar a aparecer no Google e no WhatsApp.",
-    preco: "1.200",
+    preco: "500",
     prefixo: "a partir de",
     prazo: "7 dias",
     exemplo: "Lumi Estética",
@@ -22,13 +22,13 @@ const pacotes = [
       "Textos do site escritos por mim",
       "2 rodadas de ajustes",
     ],
-    lancamento: { preco: "500", vagas: 3 },
+    lancamento: null,
     destaque: false,
   },
   {
     nome: "Profissional",
     para: "Para quem quer vender pelo site, não só aparecer.",
-    preco: "2.200",
+    preco: "1.500",
     prefixo: "a partir de",
     prazo: "10 a 14 dias",
     exemplo: "Dom Barbearia",
@@ -47,7 +47,7 @@ const pacotes = [
   {
     nome: "Sistema",
     para: "Para organizar o negócio por dentro.",
-    preco: "5.000",
+    preco: "3.000",
     prefixo: "a partir de",
     prazo: "sob orçamento",
     exemplo: "Caixa Certo",

@@ -5,7 +5,7 @@ import { waLink } from "@/lib/contact";
 const faqs = [
   {
     q: "Quanto custa um site?",
-    a: "A landing page (pacote Essencial) começa em R$ 1.200 e o site Profissional em R$ 2.200. Sistemas com login e painel começam em R$ 5.000. O valor final depende do que você precisa — e tudo fica por escrito na proposta antes de começar.",
+    a: "A landing page (pacote Essencial) começa em R$ 500 e o site Profissional em R$ 1.500. Sistemas com login e painel começam em R$ 3.000. O valor final depende do que você precisa — e tudo fica por escrito na proposta antes de começar.",
   },
   {
     q: "Em quanto tempo fica pronto?",
