@@ -5,6 +5,7 @@
  *   1. crie a página em src/pages/demos/
  *   2. registre a rota em src/main.tsx
  *   3. adicione um item aqui com o mesmo caminho em `url`
+ *   4. (opcional) coloque em public/vitrine/ um print do topo: <id>-d.webp e <id>-m.webp
  *
  * Também funciona com sites externos (url começando com https://), desde que o
  * site permita ser exibido dentro de outro (alguns bloqueiam).
@@ -18,6 +19,8 @@ export type Project = {
   description: string;
   destaques: string[];
   url: string;
+  /** Imagem do topo do site, mostrada na vitrine até a pessoa tocar para navegar. */
+  poster?: { desktop: string; mobile: string };
 };
 
 export const projects: Project[] = [
@@ -33,6 +36,7 @@ export const projects: Project[] = [
       "Preços “a partir de”",
       "Agendamento pelo WhatsApp",
     ],
+    poster: { desktop: "/vitrine/lumi-d.webp", mobile: "/vitrine/lumi-m.webp" },
     url: "/demos/lumi-estetica",
   },
   {
@@ -47,6 +51,10 @@ export const projects: Project[] = [
       "Quiz que indica a técnica",
       "Agendamento pelo WhatsApp",
     ],
+    poster: {
+      desktop: "/vitrine/iris-lash-d.webp",
+      mobile: "/vitrine/iris-lash-m.webp",
+    },
     url: "/demos/iris-lash",
   },
   {
@@ -61,6 +69,10 @@ export const projects: Project[] = [
       "Horários ocupados bloqueados",
       "Clube de assinatura",
     ],
+    poster: {
+      desktop: "/vitrine/dom-barbearia-d.webp",
+      mobile: "/vitrine/dom-barbearia-m.webp",
+    },
     url: "/demos/dom-barbearia",
   },
   {
@@ -75,6 +87,10 @@ export const projects: Project[] = [
       "Pedido automático no WhatsApp",
       "Horário das fornadas",
     ],
+    poster: {
+      desktop: "/vitrine/casa-miga-d.webp",
+      mobile: "/vitrine/casa-miga-m.webp",
+    },
     url: "/demos/casa-miga",
   },
   {
@@ -89,6 +105,10 @@ export const projects: Project[] = [
       "Grade de aulas por dia",
       "Aula experimental",
     ],
+    poster: {
+      desktop: "/vitrine/pulso-d.webp",
+      mobile: "/vitrine/pulso-m.webp",
+    },
     url: "/demos/pulso-academia",
   },
   {
@@ -103,6 +123,10 @@ export const projects: Project[] = [
       "Convênios e equipe",
       "Perguntas frequentes",
     ],
+    poster: {
+      desktop: "/vitrine/odonto-mare-d.webp",
+      mobile: "/vitrine/odonto-mare-m.webp",
+    },
     url: "/demos/odonto-mare",
   },
   {
@@ -117,6 +141,10 @@ export const projects: Project[] = [
       "Gráfico interativo",
       "Vendas, agenda e clientes",
     ],
+    poster: {
+      desktop: "/vitrine/caixa-certo-d.webp",
+      mobile: "/vitrine/caixa-certo-m.webp",
+    },
     url: "/demos/caixa-certo",
   },
 ];

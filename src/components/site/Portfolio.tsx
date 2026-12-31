@@ -11,6 +11,9 @@ import { projects, type Project } from "@/data/projects";
 import { waLink } from "@/lib/contact";
 
 export function Portfolio() {
+  // Só um site embutido fica carregado por vez; os outros mostram a imagem do topo.
+  const [live, setLive] = useState<string | null>(null);
+
   return (
     <section
       id="portfolio"
@@ -26,12 +29,12 @@ export function Portfolio() {
               <span className="text-background">aqui mesmo</span>
             </>
           }
-          description="Cada projeto abaixo é um site funcionando. Clique dentro da tela para navegar, testar os botões e ver a versão de celular."
+          description="Cada projeto abaixo é um site funcionando. Toque na imagem para abrir o site aqui dentro, ou abra em tela cheia."
         />
 
         {/* Índice */}
         <nav className="mt-10 flex flex-wrap gap-2" aria-label="Projetos">
-          {projects.map((p, i) => (
+          {projects.map((p) => (
             <a
               key={p.id}
               href={`#projeto-${p.id}`}
@@ -43,8 +46,14 @@ export function Portfolio() {
         </nav>
 
         <div className="mt-16 space-y-28 md:space-y-36">
-          {projects.map((p, i) => (
-            <EmbeddedProject key={p.id} project={p} index={i} />
+          {projects.map((p) => (
+            <EmbeddedProject
+              key={p.id}
+              project={p}
+              live={live === p.id}
+              onOpen={() => setLive(p.id)}
+              onClose={() => setLive((cur) => (cur === p.id ? null : cur))}
+            />
           ))}
         </div>
       </div>
@@ -54,91 +63,37 @@ export function Portfolio() {
 
 function EmbeddedProject({
   project: p,
-  index,
+  live,
+  onOpen,
+  onClose,
 }: {
   project: Project;
-  index: number;
+  live: boolean;
+  onOpen: () => void;
+  onClose: () => void;
 }) {
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
-  const [active, setActive] = useState(false);
-  const [touch, setTouch] = useState(false);
-  const [fullHeight, setFullHeight] = useState<number | null>(null);
-  const activeRef = useRef(false);
   const frameRef = useRef<HTMLDivElement>(null);
-  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
 
-  useEffect(() => {
-    activeRef.current = active;
-  }, [active]);
-
-  useEffect(() => {
-    setTouch(window.matchMedia("(hover: none)").matches);
-  }, []);
-
-  // Ao sair da tela, o site volta a deixar a rolagem para o portfólio.
+  // Saiu da tela: o site embutido é descarregado e volta a imagem.
   useEffect(() => {
     const el = frameRef.current;
-    if (!el) return;
+    if (!el || !live) return;
     const io = new IntersectionObserver(
-      ([e]) => !e.isIntersecting && setActive(false),
-      {
-        threshold: 0.15,
-      },
+      ([e]) => !e.isIntersecting && closeRef.current(),
+      { threshold: 0 },
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
-
-  // Desktop: quando o mouse sai da moldura, a rolagem volta para o portfólio.
-  useEffect(() => {
-    if (!active || touch) return;
-    const onMove = (e: PointerEvent) => {
-      const r = iframeRef.current?.getBoundingClientRect();
-      if (!r) return;
-      const inside =
-        e.clientX >= r.left &&
-        e.clientX <= r.right &&
-        e.clientY >= r.top &&
-        e.clientY <= r.bottom;
-      if (!inside) setActive(false);
-    };
-    window.addEventListener("pointermove", onMove);
-    return () => window.removeEventListener("pointermove", onMove);
-  }, [active, touch]);
-
-  // Desktop: cliques funcionam sempre; a roda do mouse só rola o site depois do primeiro clique nele.
-  const onIframeLoad = () => {
-    const doc = iframeRef.current?.contentDocument;
-    if (!doc) return; // site externo: sem controle, comportamento padrão do navegador
-    doc.addEventListener("pointerdown", () => setActive(true));
-
-    // Celular: o site embutido ganha a altura total e quem rola é a moldura em volta.
-    // (Navegadores móveis nem sempre entregam o deslizar do dedo para dentro de um iframe.)
-    if (window.matchMedia("(hover: none)").matches) {
-      const measure = () => setFullHeight(doc.documentElement.scrollHeight);
-      measure();
-      const ro = new ResizeObserver(measure);
-      ro.observe(doc.body);
-    }
-
-    doc.addEventListener(
-      "wheel",
-      (e) => {
-        if (activeRef.current) return;
-        e.preventDefault();
-        const factor =
-          e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1;
-        window.scrollBy({ top: e.deltaY * factor, left: 0 });
-      },
-      { passive: false },
-    );
-  };
+  }, [live]);
 
   const external = p.url.startsWith("http");
   const shownUrl = external
     ? new URL(p.url).host + new URL(p.url).pathname
     : `${window.location.host}${p.url}`;
-
+  const poster = p.poster;
   return (
     <article id={`projeto-${p.id}`} className="scroll-mt-28">
       {/* Cabeçalho do projeto */}
@@ -214,7 +169,7 @@ function EmbeddedProject({
         </div>
       </div>
 
-      {/* Site embutido */}
+      {/* Site embutido: imagem até tocar, site de verdade depois */}
       <div
         ref={frameRef}
         className={`relative mx-auto mt-8 overflow-hidden border-2 border-ink bg-ink shadow-[0_40px_80px_-40px_rgba(42,5,96,0.6)] transition-[border-radius] duration-500 ${
@@ -243,56 +198,48 @@ function EmbeddedProject({
               : "h-[70vh] min-h-[460px] md:h-[680px]"
           }`}
         >
-          <div
-            className="h-full w-full"
-            style={{
-              overflowY: touch && active ? "auto" : "hidden",
-              WebkitOverflowScrolling: "touch",
-            }}
-          >
-            <iframe
-              ref={iframeRef}
-              src={p.url}
-              title={`Site ${p.title}`}
-              loading="lazy"
-              onLoad={onIframeLoad}
-              scrolling={touch && fullHeight ? "no" : undefined}
-              className="block w-full border-0"
-              style={{
-                height: touch && fullHeight ? `${fullHeight}px` : "100%",
-                pointerEvents: touch && !active ? "none" : "auto",
-              }}
-            />
-          </div>
-
-          {/* Desktop: aviso discreto de como rolar dentro do site */}
-          {!touch && (
-            <div className="pointer-events-none absolute right-4 top-4 rounded-full bg-black/75 px-3 py-1.5 text-[11px] font-semibold text-white ring-1 ring-white/15 backdrop-blur-md transition">
-              {active
-                ? "Rolando dentro do site"
-                : "Clique no site para rolar dentro dele"}
-            </div>
-          )}
-
-          {/* Celular: toque para liberar o site (evita prender a rolagem da página) */}
-          {touch && !active && (
+          {live ? (
+            <>
+              <iframe
+                src={p.url}
+                title={`Site ${p.title}`}
+                className="block h-full w-full border-0"
+              />
+              <button
+                onClick={onClose}
+                className="absolute right-3 top-3 rounded-full bg-black/85 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/15"
+              >
+                Fechar site
+              </button>
+            </>
+          ) : (
             <button
-              onClick={() => setActive(true)}
-              aria-label={`Navegar no site ${p.title}`}
-              className="absolute inset-0 grid place-items-center bg-black/25"
+              onClick={onOpen}
+              aria-label={`Abrir o site ${p.title} aqui`}
+              className="group absolute inset-0 block h-full w-full text-left"
             >
-              <span className="inline-flex items-center gap-2 rounded-full bg-black/85 px-5 py-2.5 text-sm font-semibold text-white ring-1 ring-white/15">
-                <Hand className="h-4 w-4" />
-                Toque para navegar
+              {poster ? (
+                <picture>
+                  <source media="(max-width: 767px)" srcSet={poster.mobile} />
+                  <img
+                    src={device === "mobile" ? poster.mobile : poster.desktop}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </picture>
+              ) : (
+                <span className="grid h-full w-full place-items-center bg-ink font-display text-4xl uppercase text-white">
+                  {p.title}
+                </span>
+              )}
+              <span className="absolute inset-x-0 bottom-0 flex justify-center bg-gradient-to-t from-black/45 to-transparent px-4 pb-6 pt-16">
+                <span className="inline-flex items-center gap-2 rounded-full bg-black/85 px-5 py-2.5 text-sm font-semibold text-white ring-1 ring-white/15 transition-opacity group-hover:opacity-90">
+                  <Hand className="h-4 w-4" />
+                  Navegar no site
+                </span>
               </span>
-            </button>
-          )}
-          {touch && active && (
-            <button
-              onClick={() => setActive(false)}
-              className="absolute right-3 top-3 rounded-full bg-black/85 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/15"
-            >
-              Sair do site
             </button>
           )}
         </div>
