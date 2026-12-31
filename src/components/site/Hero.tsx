@@ -51,13 +51,13 @@ export function Hero() {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-widest text-white/80"
+          className="flex flex-wrap items-center justify-between gap-3 text-sm text-white/80"
         >
           <span className="inline-flex items-center gap-2">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-brand" />
+            <span className="h-2 w-2 rounded-full bg-brand" />
             Agenda aberta para novos projetos
           </span>
-          <span>Recife · PE</span>
+          <span>Recife, PE</span>
         </motion.div>
 
         {/* Título gigante + prints sobrepostos */}
@@ -136,7 +136,7 @@ export function Hero() {
               href={WA_HREF}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-4 text-sm font-bold text-ink transition hover:scale-[1.03]"
+              className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-4 text-sm font-bold text-ink transition-opacity hover:opacity-90 active:scale-[0.98]"
             >
               <MessageCircle className="h-4 w-4" />
               Quero meu site
@@ -175,7 +175,6 @@ function Marquee() {
             className="inline-flex shrink-0 items-center gap-8 whitespace-nowrap font-display text-2xl uppercase md:text-3xl"
           >
             {t}
-            <span aria-hidden>✦</span>
           </span>
         ))}
       </div>

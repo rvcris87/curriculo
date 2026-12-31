@@ -68,7 +68,7 @@ export function Method() {
                 <span className="font-display text-7xl leading-none text-background md:text-8xl">
                   {e.n}
                 </span>
-                <span className="rounded-full bg-ink px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-brand">
+                <span className="rounded-full bg-ink px-3 py-1 text-xs font-semibold text-brand">
                   {e.quando}
                 </span>
               </div>
@@ -97,7 +97,7 @@ export function Method() {
               )}
               target="_blank"
               rel="noreferrer"
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-bold text-ink transition hover:scale-[1.03]"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-bold text-ink transition-opacity hover:opacity-90 active:scale-[0.98]"
             >
               <MessageCircle className="h-4 w-4" />
               Começar pela conversa

@@ -37,9 +37,6 @@ export function Portfolio() {
               href={`#projeto-${p.id}`}
               className="rounded-full border-2 border-ink/15 px-4 py-2 text-xs font-semibold text-ink/80 transition hover:border-background hover:bg-background hover:text-white"
             >
-              <span className="mr-2 font-mono text-background">
-                {String(i + 1).padStart(2, "0")}
-              </span>
               {p.title}
             </a>
           ))}
@@ -148,11 +145,8 @@ function EmbeddedProject({
       <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
           <div className="flex items-baseline gap-4">
-            <span className="font-mono text-sm font-bold text-background">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-ink/60">
-              {p.tipo} · {p.nicho}
+            <span className="text-sm font-medium text-ink/70">
+              {p.tipo}, {p.nicho.toLowerCase()}
             </span>
           </div>
           <h3 className="mt-3 font-display text-5xl uppercase leading-none tracking-tight text-ink md:text-7xl">
@@ -192,7 +186,7 @@ function EmbeddedProject({
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
                   device === d
                     ? "bg-ink text-white"
-                    : "text-ink/60 hover:text-ink"
+                    : "text-ink/70 hover:text-ink"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" /> {label}
@@ -213,7 +207,7 @@ function EmbeddedProject({
             )}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full bg-background px-4 py-2.5 text-xs font-bold text-white transition hover:scale-[1.03]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-background px-4 py-2.5 text-xs font-bold text-white transition-opacity hover:opacity-90 active:scale-[0.98]"
           >
             <MessageCircle className="h-3.5 w-3.5" /> Quero um assim
           </a>
@@ -223,7 +217,7 @@ function EmbeddedProject({
       {/* Site embutido */}
       <div
         ref={frameRef}
-        className={`relative mx-auto mt-8 overflow-hidden border-2 border-ink bg-ink shadow-[0_40px_80px_-40px_rgba(42,5,96,0.6)] transition-all duration-500 ${
+        className={`relative mx-auto mt-8 overflow-hidden border-2 border-ink bg-ink shadow-[0_40px_80px_-40px_rgba(42,5,96,0.6)] transition-[border-radius] duration-500 ${
           device === "mobile"
             ? "max-w-[400px] rounded-[2.2rem] p-2.5"
             : "max-w-none rounded-2xl"
@@ -234,7 +228,7 @@ function EmbeddedProject({
             <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]/80" />
-            <span className="mx-auto max-w-[60%] truncate rounded-md bg-white/[0.06] px-4 py-1 font-mono text-[11px] text-white/45">
+            <span className="mx-auto max-w-[60%] truncate rounded-md bg-white/[0.06] px-4 py-1 font-mono text-[11px] text-white/75">
               {shownUrl}
             </span>
           </div>

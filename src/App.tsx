@@ -1,4 +1,5 @@
 import { About } from "@/components/site/About";
+import { AIServices } from "@/components/site/AIServices";
 import { CTA } from "@/components/site/CTA";
 import { ExperienceLayer } from "@/components/site/ExperienceLayer";
 import { FAQ } from "@/components/site/FAQ";
@@ -18,6 +19,7 @@ export default function App() {
         <Hero />
         <Portfolio />
         <Services />
+        <AIServices />
         <Method />
         <About />
         <FAQ />

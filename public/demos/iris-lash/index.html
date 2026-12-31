@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-fotos="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Íris Lash Studio, projeto conceito</title>
+<meta name="claude:search" content="Site conceito de um estúdio de extensão de cílios com marca fictícia, feito para portfólio, com animações de rolagem. A personagem Íris desce pela tela num fio enquanto a pessoa rola, os cílios são aplicados fio por fio conforme a rolagem, as técnicas passam de lado, e há quiz, cuidados, dúvidas e agendamento pelo WhatsApp. Visual rosé, nude e vinho com ilustrações de olhos.">
+<meta name="description" content="Íris Lash Studio: projeto conceito de site para lash designer, com extensão de cílios, volume brasileiro, volume russo, efeito delineado e lash lifting, e agendamento pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Familjen+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+:root{
+--sc-canvas:#F2E7D1;--sc-surface:#FFFFFF;--sc-ink:#1F2A20;--sc-ink-soft:#55604F;--sc-accent:#2D5D33;--sc-accent-ink:#FFFFFF;
+--sc-font-display:"Young Serif",Georgia,serif;--sc-font-text:"Familjen Grotesk",system-ui,sans-serif;
+--sc-shadow-color:125 30% 15%;
+--wine:#2D5D33;--wine-2:#24492A;--blush:#EADCC0;--line:#DCCFB4;--gold:#2D5D33;--gold-lt:#F4C1C9;--rose-lt:#E69AA7;--rose:#E69AA7;
+--skin:radial-gradient(120% 90% at 50% 45%,#F7DED2,#E9BBA7 70%,#DBA48E)}
+*{min-width:0}
+html{overflow-x:clip}
+body{color-scheme:light;font-size:17px;line-height:1.6}
+img,svg{max-width:100%}
+h1,h2,h3{overflow-wrap:break-word}
+html{scroll-padding-top:76px}
+h1,h2,h3{font-family:var(--sc-font-display);font-weight:400;letter-spacing:-.01em;line-height:1.06;margin:0}
+.sc-display{font-weight:400;letter-spacing:-.01em;line-height:1.04}
+p{margin:0}
+a{color:inherit}
+.w{width:100%;max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;background:var(--sc-accent);color:#fff;border:0;font:500 16px var(--sc-font-text);text-decoration:none;cursor:pointer;transition:filter .16s var(--sc-ease-out),transform .16s var(--sc-ease-out)}
+.btn:hover{filter:brightness(.92)}.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--sc-ink);box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.light{background:var(--rose-lt);color:var(--sc-ink)}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--sc-ink);font:500 15px var(--sc-font-text);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--sc-ink);color:#fff;border-color:var(--sc-ink)}
+.chip:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.note{font-size:13px;color:var(--sc-ink-soft)}
+.pic{border-radius:24px;background:var(--skin);position:relative;overflow:hidden;aspect-ratio:1/1}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.lead{font-size:18px;color:var(--sc-ink-soft);max-width:52ch}
+
+/* barra */
+.bar{position:fixed;top:0;left:0;right:0;z-index:var(--sc-z-chrome);background:color-mix(in srgb,var(--sc-canvas) 84%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid color-mix(in srgb,var(--sc-ink) 8%,transparent)}
+.bar .w{display:flex;align-items:center;gap:24px;height:66px}
+.logo{font:400 22px var(--sc-font-display);letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo svg{width:30px;height:20px}
+.bar nav{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.bar nav a{text-decoration:none;color:var(--sc-ink-soft)}.bar nav a:hover{color:var(--sc-ink)}
+.bar .btn{min-height:42px;padding:0 20px;font-size:15px}
+@media(max-width:940px){.bar nav{display:none}.bar .btn{margin-left:auto}}
+@media(max-width:480px){.bar .w{gap:12px;height:60px}.logo{font-size:19px;gap:6px}.logo svg{width:24px;height:16px}.bar .btn{padding:0 16px;font-size:14px;min-height:40px}.bar .btn .lg{display:none}}
+
+/* 1 topo: estrutura cheia, paleta creme, verde e rosa */
+.hero{padding:104px 0 48px;position:relative;overflow:clip;background:var(--sc-canvas)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
+.seal{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--sc-accent);color:var(--sc-accent);font-size:14px;font-weight:500}
+.hero h1{font-size:clamp(44px,6.4vw,88px);line-height:1;color:var(--sc-accent);margin:20px 0 20px;max-width:11ch}
+.hero .lead{font-size:18px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0 0;padding:0;list-style:none}
+.minis li{font-size:14px;color:var(--sc-ink-soft);line-height:1.35}
+.minis b{display:block;color:var(--sc-ink);font-weight:500;font-size:15px}
+.scene{position:relative;width:100%;max-width:520px;justify-self:end}
+.pl-arch{position:relative;aspect-ratio:4/5;border-radius:32px;overflow:hidden;background:var(--skin);box-shadow:var(--sc-e3)}
+.pl-arch .pl-eye{position:absolute;left:0;right:0;top:28%;height:44%;overflow:hidden}
+.pl-eye svg{width:100%;height:100%;max-width:none}
+.widget{position:absolute;left:-14%;bottom:8%;width:min(260px,70%);background:#FFFBF3;color:var(--sc-ink);border-radius:20px;padding:16px 18px;box-shadow:var(--sc-e3)}
+.wtop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--sc-ink-soft)}
+.chip{background:var(--rose);color:var(--sc-ink);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:500}
+.widget .big{font:400 44px/1 var(--sc-font-display);color:var(--sc-accent);margin:10px 0 12px;display:flex;align-items:baseline;gap:10px}
+.widget .big small{font:500 14px var(--sc-font-text);color:var(--sc-ink)}
+.widget dl{margin:0;display:grid;gap:6px}
+.widget dl div{display:flex;justify-content:space-between;gap:12px;font-size:13px;border-top:1px solid var(--line);padding-top:6px}
+.widget dt{color:var(--sc-ink-soft)}.widget dd{margin:0;font-weight:500}
+.numbers{margin-top:48px;background:var(--rose);color:var(--sc-ink);border-radius:24px;padding:24px clamp(20px,3vw,36px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.numbers b{display:block;font:400 clamp(28px,3vw,40px)/1.05 var(--sc-font-display)}
+.numbers span{font-size:14px}
+@media(max-width:860px){.hero{padding-top:88px}.hero-grid{grid-template-columns:minmax(0,1fr)}.scene{justify-self:center;max-width:420px}.widget{left:auto;right:4%;bottom:-28px}.numbers{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:64px}}
+@media(max-width:480px){.minis{grid-template-columns:minmax(0,1fr)}.widget{position:relative;right:auto;bottom:auto;margin:-56px auto 0;width:86%}.hero h1{font-size:clamp(40px,12vw,52px)}}
+/* 2 tensão */
+.tension{background:var(--wine);color:#F2E7D1}
+.tension .sc-stage{display:grid;place-items:center;padding:0 clamp(20px,6vw,88px)}
+.tension .lines{display:grid;gap:28px;max-width:1000px;width:100%;padding:80px 0}
+.tension p{font:400 clamp(30px,4.6vw,60px)/1.1 var(--sc-font-display);letter-spacing:-.01em;text-wrap:balance}
+.tension p:nth-child(2){justify-self:end;text-align:right}
+html.sc-ready .tension .lines{display:block;position:relative;height:60vh;padding:0}
+html.sc-ready .tension p{position:absolute;left:0;right:0;top:50%;translate:0 -50%}
+
+/* 3 virada: o estúdio */
+.studio{padding:clamp(72px,9vw,128px) 0}
+.studio .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.room{aspect-ratio:5/4;border-radius:30px;overflow:hidden;box-shadow:var(--sc-e2)}
+.room svg{width:100%;height:100%;max-width:none}
+.studio h2{color:var(--sc-accent);font-size:clamp(34px,4.4vw,54px);margin-bottom:16px}
+.vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.vals li{background:#fff;border-radius:18px;padding:16px 16px;font-size:15px;color:var(--sc-ink-soft);box-shadow:var(--sc-edge)}
+.vals b{display:block;color:var(--sc-ink);font-weight:500}
+@media(max-width:860px){.studio .w{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.vals{grid-template-columns:minmax(0,1fr)}}
+
+/* 4 o ápice: fio por fio */
+.peak .sc-stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr);align-items:center;gap:clamp(20px,4vw,60px);padding:88px clamp(16px,5vw,72px) 40px}
+.bigeye{aspect-ratio:16/11;border-radius:40px;background:var(--skin);position:relative;overflow:hidden;box-shadow:var(--sc-e3)}
+.bigeye svg{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.bigeye .meter{position:absolute;left:18px;bottom:16px;background:rgba(31,42,32,.78);color:#fff;border-radius:999px;padding:8px 16px;font-size:13px}
+.peak .copy{display:grid;gap:24px}
+.peak .copy h2{color:var(--sc-accent);font-size:clamp(36px,5vw,66px)}
+.peak .copy p{font-size:19px;color:var(--sc-ink-soft);max-width:30ch}
+html.sc-ready .peak .copy{display:block;position:relative;min-height:16em}
+html.sc-ready .peak .copy>*{position:absolute;left:0;right:0;top:50%;translate:0 -50%}
+@media(max-width:860px){.peak .sc-stage{grid-template-columns:minmax(0,1fr);align-content:center;padding-top:84px}.peak .copy p{max-width:none}html.sc-ready .peak .copy{min-height:9em}}
+
+/* 5 técnicas em faixa lateral */
+.range .sc-stage{display:flex;align-items:center}
+.rail{gap:20px;padding:80px clamp(16px,5vw,72px) 32px;align-items:stretch}
+.rail>*{flex:0 0 clamp(270px,26vw,340px)}
+.rail .lead-in{flex-basis:clamp(280px,30vw,420px);display:flex;flex-direction:column;justify-content:center;padding-right:20px}
+.rail .lead-in h2{color:var(--sc-accent);font-size:clamp(34px,4.4vw,56px);margin-bottom:16px}
+.tec{background:#fff;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sc-e1)}
+.tec .pic{border-radius:0;aspect-ratio:16/11}
+.tec .in{padding:28px 24px 24px;display:flex;flex-direction:column;flex:1}
+.tec h3{font-size:24px;margin-bottom:8px}
+.tec p{color:var(--sc-ink-soft);font-size:15px}
+.badge{position:absolute;top:14px;left:14px;z-index:1;padding:4px 12px;border-radius:999px;background:var(--sc-ink);color:#fff;font-size:12px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:16px;margin-top:auto;font-size:14px;color:var(--sc-ink-soft)}
+.meta b{font:400 26px var(--sc-font-display);color:var(--sc-ink)}
+.man{font-size:13px;color:var(--sc-ink-soft);margin:4px 0 16px}
+.tec .btn{width:100%;min-height:46px}
+.rail .close-note{background:var(--wine);color:#F2E7D1;border-radius:26px;padding:32px;display:flex;flex-direction:column;justify-content:flex-end;gap:16px}
+.rail .close-note h3{font-size:28px}
+.rail .close-note p{color:#D9D3BE}
+html:not(.sc-on) .rail,html.sc-static .rail{overflow-x:auto;scroll-snap-type:x proximity;padding-top:20px}
+html:not(.sc-on) .rail>*,html.sc-static .rail>*{scroll-snap-align:start}
+html:not(.sc-on) .range .sc-stage,html.sc-static .range .sc-stage{height:auto;position:static;padding:60px 0}
+@media(prefers-reduced-motion:no-preference){html.sc-ready:not(.sc-static) .rail .tec{opacity:calc(.55 + .45*clamp(0,(var(--sc-p,0)*7 - var(--i,0) + 1.6),1))}}
+
+/* seções comuns */
+.sec{padding:clamp(72px,9vw,120px) 0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px;margin-bottom:36px}
+.head h2{color:var(--sc-accent);font-size:clamp(34px,4.4vw,54px);margin-bottom:8px}
+.white{background:#FFFBF3}
+.blush{background:var(--blush)}
+
+/* 6 quiz */
+.quiz{background:var(--sc-canvas);border-radius:32px;padding:clamp(24px,4vw,56px);max-width:760px;margin:0 auto}
+.steps{display:flex;gap:8px;margin-bottom:20px}.steps span{height:4px;flex:1;border-radius:4px;background:var(--line)}.steps span.on{background:var(--sc-accent)}
+.quiz h2{font-size:clamp(28px,3.6vw,44px);margin:8px 0 8px}
+.opts{display:grid;gap:8px;margin-top:20px}
+.opt{text-align:left;min-height:58px;padding:12px 20px;border-radius:18px;border:1.5px solid var(--line);background:#fff;color:var(--sc-ink);font:16px var(--sc-font-text);cursor:pointer;transition:border-color .16s var(--sc-ease-out)}
+.opt:hover{border-color:var(--sc-accent)}
+.qpic{aspect-ratio:1/1;border-radius:50%}
+.small{background:none;border:0;color:var(--sc-ink-soft);font:15px var(--sc-font-text);text-decoration:underline;cursor:pointer;padding:8px 0;min-height:44px}
+@media(max-width:860px){.quiz{grid-template-columns:minmax(0,1fr)}.qpic{order:-1;max-width:220px;width:62%;margin:0 auto}}
+
+
+/* 8 horário e cuidados */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:f;padding:0;margin:0 0 16px}
+.flow li{list-style:none;background:#fff;border-radius:24px;padding:24px;box-shadow:var(--sc-edge)}
+.flow li::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);font:400 18px var(--sc-font-display);margin-bottom:16px}
+.flow h3{font-size:21px;margin-bottom:8px}
+.flow p{color:var(--sc-ink-soft);font-size:15px}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.flow{grid-template-columns:minmax(0,1fr)}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.box{background:#fff;border-radius:24px;padding:24px}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding:0;list-style:none}
+.box li{padding:12px 0;border-top:1px solid var(--line);font-size:15px}.box li:first-child{border:0;padding-top:0}
+.tl{background:#fff;border-radius:24px;padding:24px;margin-top:16px}
+.tl h3{font-size:22px;margin-bottom:4px}
+.cal{list-style:none;margin:16px 0 0;padding:0}
+.cal li{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:4px 16px;padding:16px 0;border-top:1px solid var(--line)}
+.cal .when{font-weight:500;font-variant-numeric:tabular-nums;color:var(--sc-ink-soft);font-size:15px;padding-top:2px}
+.cal .what b{display:block;font-weight:500;font-size:17px}
+.cal .what span{color:var(--sc-ink-soft);font-size:15px}
+.cal .bar{grid-column:2;position:relative;height:8px;border-radius:8px;background:var(--sc-canvas);margin-top:8px}
+.cal .bar i{position:absolute;top:0;bottom:0;border-radius:8px;background:var(--sc-ink)}
+.cal li.hot .bar i{background:var(--sc-accent)}
+.cal li.hot .what b{color:var(--sc-accent)}
+@media(max-width:480px){.cal li{grid-template-columns:minmax(0,1fr)}.cal .bar{grid-column:1}}
+
+/* 9 depoimentos e dúvidas */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+blockquote{margin:0;background:var(--sc-canvas);border-radius:24px;padding:28px;font:400 23px/1.35 var(--sc-font-display)}
+blockquote cite{display:block;margin-top:16px;font:400 13px var(--sc-font-text);color:var(--sc-ink-soft);font-style:normal}
+.stars{color:var(--gold);letter-spacing:3px;font-size:14px;display:block;margin-bottom:8px;font-family:var(--sc-font-text)}
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start;margin-top:clamp(60px,8vw,100px)}
+.faq h2{color:var(--sc-accent);font-size:clamp(34px,4.4vw,54px);margin-bottom:8px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:64px;padding:16px 0;font:400 19px/1.3 var(--sc-font-display)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:400 20px var(--sc-font-text);color:var(--sc-accent);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--sc-ink-soft);margin:0 0 20px}
+@media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr);gap:16px}}
+
+/* 10 agendar */
+.book{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+.step{background:#fff;border-radius:24px;padding:24px;margin-bottom:16px}
+.step h3{font-size:21px;display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.step h3 span{width:30px;height:30px;border-radius:50%;background:var(--sc-accent);color:#fff;display:grid;place-items:center;font:500 14px var(--sc-font-text)}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.day{min-height:72px;border-radius:16px;border:1.5px solid var(--line);background:var(--sc-canvas);color:var(--sc-ink);font:14px var(--sc-font-text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;padding:8px 0}
+.day b{font:400 22px var(--sc-font-display)}
+.day[aria-pressed=true]{background:var(--sc-ink);color:#fff;border-color:var(--sc-ink)}
+label{display:block;font-size:14px;color:var(--sc-ink-soft);margin-bottom:8px}
+input[type=text]{width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--sc-canvas);color:var(--sc-ink);font:16px var(--sc-font-text);padding:0 16px}
+.sum{position:sticky;top:88px;background:var(--wine);color:#F2E7D1;border-radius:24px;padding:24px}
+.sum h3{font-size:26px;margin-bottom:16px}
+.sum dl{margin:0 0 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:15px}
+.sum dt{color:#D9D3BE}.sum dd{margin:0}
+.sum .btn{width:100%}
+.sum .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.mn{border:1px solid #4C7353;border-radius:16px;padding:16px 16px;font-size:14px;margin-bottom:16px;color:#E9E4D3}
+.mn b{color:var(--gold-lt);font-weight:500}
+.msg{background:var(--wine-2);border-radius:14px;padding:16px;font-size:14px;white-space:pre-wrap;margin:16px 0 8px}
+.sum .note{color:#D9D3BE;margin-top:12px}
+@media(max-width:860px){.book{grid-template-columns:minmax(0,1fr)}.sum{position:static}}
+
+/* 11 fechamento */
+.finale{background:var(--wine);color:#F2E7D1}
+.finale .sc-stage{display:flex;flex-direction:column}
+.finale .inner{flex:1;display:grid;place-items:center;text-align:center;padding:100px 20px 20px}
+.finale h2{font-size:clamp(38px,6vw,84px);max-width:12ch;margin:0 auto 32px}
+.finale .foot{border-top:1px solid #3F6B46;padding:24px clamp(16px,5vw,72px) 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:20px;font-size:14px;color:#D9D3BE}
+.finale .foot b{display:block;color:#F2E7D1;font-weight:500}
+.finale .foot .proto{grid-column:1/-1;color:#C9CBB3;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.finale .foot a{color:#F0E9D8}
+.finale [data-sc-spotlight]::after{background:radial-gradient(500px circle at calc(var(--sc-mx,.5)*100%) calc(var(--sc-my,.5)*100%),rgba(230,154,167,.16),transparent 60%)}
+html:not(.sc-on) .finale .sc-stage,html.sc-static .finale .sc-stage{height:auto;min-height:100svh}
+
+/* Íris: a personagem que desce num fio */
+#iris{position:fixed;right:clamp(8px,2.4vw,34px);top:0;z-index:50;width:clamp(58px,7vw,96px);pointer-events:none}
+#iris .thread{position:absolute;left:50%;top:0;width:1.5px;margin-left:-.75px;background:linear-gradient(rgba(31,42,32,.12),rgba(31,42,32,.5));height:var(--drop,80px)}
+#iris .body{position:absolute;left:0;top:var(--drop,80px);width:100%;transform-origin:50% 0;rotate:var(--sway,0deg);pointer-events:auto;cursor:pointer;background:none;border:0;padding:0}
+#iris .body svg{width:100%;height:auto;max-width:none;filter:drop-shadow(0 8px 14px rgba(31,42,32,.2))}
+#iris .say{position:absolute;right:calc(100% + 10px);top:22%;width:max-content;max-width:min(240px,62vw);background:#fff;color:var(--sc-ink);border-radius:18px 18px 4px 18px;padding:12px 16px;font:15px/1.35 var(--sc-font-text);box-shadow:var(--sc-e2);opacity:0;translate:6px 0;transition:opacity .35s var(--sc-ease-out),translate .35s var(--sc-ease-out);pointer-events:none}
+#iris .say.on{opacity:1;translate:0 0}
+#iris .hide{position:absolute;left:50%;bottom:-30px;translate:-50% 0;pointer-events:auto;background:#fff;border:1px solid var(--line);border-radius:999px;font:12px var(--sc-font-text);color:var(--sc-ink-soft);padding:3px 8px;cursor:pointer;opacity:0;transition:opacity .3s}
+#iris:hover .hide,#iris .hide:focus-visible{opacity:1}
+#iris.gone{display:none}
+html.sc-static #iris{display:none}
+@media(max-width:600px){body{font-size:16px}.lead{font-size:17px}.hero .lead{font-size:17px}.tension p{font-size:28px}.peak .copy p{font-size:17px}.sec{padding:64px 0}.step{padding:20px}.quiz{padding:24px 20px}summary{font-size:18px}}
+@media(max-width:760px){#iris{width:46px;right:6px}#iris .say{font-size:14px;top:10%}}
+
+.mbar{display:none}
+@media(max-width:760px){html:not(.framed) .mbar{display:flex;position:fixed;left:12px;right:72px;bottom:12px;z-index:55}.mbar .btn{flex:1;box-shadow:var(--sc-e3)}}
+
+/* sem o motor (moldura de celular no portfólio): tudo visível, sem fixar */
+html.sc-static [data-sc-cue],html.sc-static [data-sc-in],html.sc-static [data-sc-stagger]>*,html:not(.sc-on) [data-sc-cue],html:not(.sc-on) [data-sc-in],html:not(.sc-on) [data-sc-stagger]>*{opacity:1!important;transform:none!important}
+html.sc-static .sc-stage,html:not(.sc-on) .sc-stage{position:relative;height:auto;min-height:0}
+.ph{position:relative;overflow:hidden;background:var(--blush)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;max-width:none}
+.tec .ph{aspect-ratio:16/10}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gal figure{margin:0}
+.gal .ph{aspect-ratio:4/3;border-radius:24px}
+.gal figcaption{padding:12px 4px 0;font-size:15px}
+@media(max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.studio-ph{margin:0;border-radius:28px;overflow:hidden;aspect-ratio:4/3;grid-column:1/-1}
+.studio-ph img{width:100%;height:100%;object-fit:cover;display:block;max-width:none}
+</style>
+</head>
+<body>
+
+<header class="bar"><div class="w">
+<a class="logo" href="#topo"><svg viewBox="0 0 30 20" aria-hidden="true"><path d="M2 12Q15 0 28 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M6 8.6l-2-3.4M10 6l-1-3.8M15 5V1M20 6l1-3.8M24 8.6l2-3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="15" cy="13" r="2.2" fill="#E69AA7"/></svg>Íris Lash Studio</a>
+<nav><a href="#fio">Como é feito</a><a href="#tecnicas">Técnicas</a><a href="#quiz">Qual combina</a><a href="#cuidados">Cuidados</a><a href="#duvidas">Dúvidas</a></nav>
+<a class="btn" href="#agendar">Agendar<span class="lg"> horário</span></a>
+</div></header>
+
+<main id="topo">
+
+<section class="hero" data-sc-act="flow" data-sc-drift="#F2E7D1" data-iris="topo">
+<div class="w hero-grid">
+<div class="hero-copy">
+<span class="seal">Estúdio de cílios com biossegurança</span>
+<h1>Seu olhar pronto, todo dia.</h1>
+<p class="lead">Extensão de cílios feita com calma e carinho, fio por fio, no desenho que valoriza o seu rosto. Do brasileiro natural ao Boneca 5D.</p>
+<div class="ctas"><a class="btn" href="#agendar">Agendar horário</a><a class="btn ghost" href="#quiz">Descobrir minha técnica</a></div>
+<ul class="minis"><li><b>Hora marcada</b>Só você, sem fila</li><li><b>Fios leves</b>Hipoalergênicos</li><li><b>Lembrete</b>Da manutenção</li></ul>
+</div>
+<div class="scene" role="img" aria-label="Close de um olho com extensão de cílios Fox Eyes">
+<div class="pl-arch"><img class="pl-photo" src="img/fox-eyes-01.jpg" alt="Close de um olho com extensão de cílios Fox Eyes"></div>
+<div class="widget" aria-hidden="true">
+<div class="wtop"><span>Sua sessão</span><span class="chip">Horários livres</span></div>
+<div class="big">2h30<small>Fox Eyes</small></div>
+<dl><div><dt>Manutenção</dt><dd>15 a 20 dias</dd></div><div><dt>Material</dt><dd>Descartável</dd></div><div><dt>A partir de</dt><dd>R$ 220</dd></div></dl>
+</div>
+</div>
+</div>
+<div class="w">
+<div class="numbers"><div><b>6</b><span>efeitos, do natural ao 5D</span></div><div><b>2h30</b><span>tempo médio de aplicação</span></div><div><b>15 a 20</b><span>dias até a manutenção</span></div><div><b>R$ 180</b><span>preço de entrada</span></div></div>
+<p class="note" style="margin-top:12px">Valores de exemplo deste projeto conceito.</p>
+</div>
+</section>
+
+<section class="tension" data-sc-act="pin" data-sc-span="2.4" data-iris="dor">
+<div data-sc-stage class="sc-stage"><div class="lines">
+<p data-sc-cue="0 0.36 0">Rímel que borra antes do almoço.</p>
+<p data-sc-cue="0.3 0.68">Curvex, demaquilante e dez minutos a menos, todo dia.</p>
+<p data-sc-cue="0.62 1">E se o seu olhar já acordasse pronto?</p>
+</div></div>
+</section>
+
+<section class="studio" id="estudio" data-sc-act="flow" data-sc-drift="#F7F0E1" data-iris="estudio"><div class="w">
+<figure class="studio-ph" id="studioPh" hidden><img src="img/detalhe-aplicacao-01.jpg" alt="Pinça aplicando fios de extensão nos cílios, com protetor sob os olhos" loading="lazy"></figure>
+<div class="sc-stack">
+<h2>Um estúdio de uma cadeira só</h2>
+<p class="lead">Cada horário é só seu. Sem salão cheio e sem pressa: luz suave, música baixa e atenção total ao desenho do seu olhar.</p>
+</div>
+<ul class="vals">
+<li><b>Biossegurança</b>Pinças esterilizadas, escovinha e protetores novos para cada cliente.</li>
+<li><b>Fios hipoalergênicos</b>Leves, para não pesar nos seus cílios.</li>
+<li><b>Hora marcada</b>Você chega e é atendida, sem espera.</li>
+<li><b>Lembrete de manutenção</b>A gente avisa no dia certo.</li>
+</ul>
+</div></section>
+
+<section class="peak" id="fio" data-sc-act="pin" data-sc-span="3.4" data-sc-drift="#EADCC0" data-iris="fio">
+<div data-sc-stage class="sc-stage">
+<div class="bigeye" id="bigEye" role="img" aria-label="Ilustração de um olho recebendo extensão de cílios, um fio de cada vez"><span class="meter" id="meter">Cílios naturais</span></div>
+<div class="copy">
+<h2 data-sc-cue="0 0.38 0">Fio por fio</h2>
+<p data-sc-cue="0.32 0.7">Cada fio sintético é colado em um cílio seu, isolado, do canto interno ao externo.</p>
+<p data-sc-cue="0.64 1">Duas a três horas de olhos fechados. Semanas de olhar pronto.</p>
+</div>
+</div>
+</section>
+
+<section class="range" id="tecnicas" data-sc-act="pan" data-sc-span="4.6" data-sc-drift="#F7F0E1" data-iris="tecnicas">
+<div data-sc-stage class="sc-stage">
+<div class="rail" data-sc-pan="0.04" id="rail"></div>
+</div>
+</section>
+
+<section class="sec white" id="quiz" data-iris="quiz"><div class="w">
+<div class="quiz">
+<div id="qBox"></div>
+</div>
+</div></section>
+
+
+<section class="sec" id="galeria" data-iris="galeria" hidden><div class="w">
+<div class="head"><div><h2>Olhares de verdade</h2><p class="lead">Cada olho pede um desenho. Estes são alguns dos efeitos que fazemos.</p></div></div>
+<div class="gal" id="gal"></div>
+</div></section>
+
+<section class="sec blush" id="cuidados" data-iris="cuidados"><div class="w">
+<div class="head"><div><h2>O seu horário, e depois dele</h2><p class="lead">Do primeiro oi até a manutenção, você sabe o que vai acontecer.</p></div></div>
+<ol class="flow">
+<li><h3>Conversa</h3><p>A gente olha o formato dos seus olhos e entende o efeito que você quer.</p></li>
+<li><h3>Mapeamento</h3><p>Curva, espessura e tamanho são definidos para cada região do olho.</p></li>
+<li><h3>Aplicação</h3><p>Você fica deitada, de olhos fechados. Muita cliente aproveita para cochilar.</p></li>
+<li><h3>Cuidados</h3><p>Você sai com as orientações e um lembrete da manutenção no WhatsApp.</p></li>
+</ol>
+<div class="cols">
+<div class="box"><h3>Antes de vir</h3><ul><li>Venha sem maquiagem nos olhos e sem rímel.</li><li>Evite cremes oleosos no rosto no dia.</li><li>Se usar lente de contato, traga o estojo para tirar.</li><li>Reserve o tempo todo do procedimento, sem pressa.</li></ul></div>
+<div class="box"><h3>Depois da aplicação</h3><ul><li>Não molhe os cílios nas primeiras 24 horas.</li><li>Use demaquilante sem óleo e lave com espuma própria.</li><li>Penteie os fios com a escovinha todas as manhãs.</li><li>Evite dormir de bruços e não puxe os fios.</li></ul></div>
+</div>
+<div class="tl">
+<h3>O calendário dos seus cílios</h3>
+<p class="note">Do dia da aplicação até a próxima, em 30 dias.</p>
+<ol class="cal" id="track"></ol>
+</div>
+</div></section>
+
+<section class="sec white" id="duvidas" data-iris="duvidas"><div class="w">
+<div class="faq" style="margin-top:0">
+<div><h2>Dúvidas frequentes</h2><p class="lead">Ficou alguma? Pergunte no WhatsApp na hora de agendar.</p></div>
+<div id="faq"></div>
+</div>
+</div></section>
+
+<section class="sec" id="agendar" data-iris="agendar"><div class="w">
+<div class="head"><div><h2>Agende o seu horário</h2><p class="lead">Escolha a técnica, o dia e o horário. A mensagem sai pronta para o WhatsApp.</p></div></div>
+<div class="book">
+<div>
+<div class="step"><h3><span>1</span>Técnica</h3><div class="chips" id="bTec"></div></div>
+<div class="step"><h3><span>2</span>Dia</h3><p class="note" id="bMonth" style="margin:-4px 0 12px"></p><div class="days" id="bDays"></div></div>
+<div class="step"><h3><span>3</span>Horário</h3><div class="chips" id="bTimes"><p class="note">Escolha um dia para ver os horários.</p></div></div>
+<div class="step"><h3><span>4</span>Seu nome</h3><label for="bName">Como você quer ser chamada</label><input type="text" id="bName" autocomplete="given-name" placeholder="Seu nome"></div>
+</div>
+<div class="sum" id="sum"></div>
+</div>
+</div></section>
+
+<section class="finale" data-sc-act="pin" data-sc-span="1.2" data-sc-drift="#F7F0E1" data-iris="fim">
+<div data-sc-stage class="sc-stage" data-sc-spotlight>
+<div class="inner"><div>
+<h2 data-sc-cue="0.04" data-sc-kinetic="lines">Seu próximo olhar começa aqui</h2>
+<a class="btn light" href="#agendar" data-sc-magnet="0.26" data-sc-cue="0.04" data-sc-rise="0">Agendar horário</a>
+</div></div>
+<footer class="foot">
+<div><b>Íris Lash Studio</b>Extensão de cílios e lash lifting com hora marcada.</div>
+<div><b>Horário</b>Terça a sábado, 9h às 19h</div>
+<div><b>Onde fica</b>Rua das Acácias, 120, sala 4, Centro</div>
+<div><b>Redes</b>@irislashstudio</div>
+<p class="proto"><span>Projeto conceito: marca, endereço, preços e horários são fictícios e não representam um estúdio real.</span><span>Site criado por <a href="https://cristine-ribeiro.vercel.app" target="_top">Cristine Ribeiro</a></span></p>
+</footer>
+</div>
+</section>
+</main>
+
+<div id="iris">
+<div class="thread"></div>
+<button class="body" type="button" id="irisBtn" aria-label="Íris, a assistente do estúdio. Toque para ver a dica.">
+<svg viewBox="0 0 120 160" aria-hidden="true">
+<circle cx="60" cy="20" r="13" fill="#3B2420"/>
+<path d="M58 7c-4 4-4 9 0 12" fill="none" stroke="#5A3A31" stroke-width="2" stroke-linecap="round"/>
+<path d="M32 152c0-34 12-50 28-52 16 2 28 18 28 52z" fill="#2D5D33"/>
+<path d="M50 102l10 16 10-16" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+<rect x="53" y="82" width="14" height="22" rx="6" fill="#E9B49E"/>
+<ellipse cx="60" cy="58" rx="25" ry="28" fill="#F1C3AE"/>
+<path d="M34 60c-2-26 10-36 26-36s28 10 26 36c-4-14-12-22-26-22-12 0-21 8-26 22z" fill="#3B2420"/>
+<path d="M35 58c-4 8-3 18 2 24" fill="none" stroke="#3B2420" stroke-width="5" stroke-linecap="round"/>
+<path d="M85 58c4 8 3 18-2 24" fill="none" stroke="#3B2420" stroke-width="5" stroke-linecap="round"/>
+<path d="M43 59q7 6 14 0M63 59q7 6 14 0" fill="none" stroke="#1F2A20" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M44 61l-3 4M47.5 63l-1.5 4.5M51 63.5v4.6M54.5 63l1.5 4.5M66 63l-1.5 4.5M69.5 63.5v4.6M73 63l1.5 4.5M76 61l3 4" stroke="#1F2A20" stroke-width="1.3" stroke-linecap="round"/>
+<circle cx="44" cy="70" r="5" fill="#E58E95" opacity=".4"/><circle cx="76" cy="70" r="5" fill="#E58E95" opacity=".4"/>
+<path d="M54 74q6 5 12 0" fill="none" stroke="#C0566A" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="35" cy="69" r="2.6" fill="#A8A09B"/>
+<circle cx="92" cy="122" r="7" fill="#F1C3AE"/>
+<path d="M90 117l14-30M95 118l13-28" stroke="#A8A09B" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
+</button>
+<p class="say" id="irisSay"></p>
+<button class="hide" type="button" id="irisHide">Esconder</button>
+</div>
+
+<div class="mbar"><a class="btn" href="#agendar">Agendar horário</a></div>
+
+<script src="scrollcraft.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),de=document.documentElement;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let framed=false,sameParent=false;
+try{framed=window.self!==window.top}catch(e){framed=true}
+if(framed){try{sameParent=!!window.parent.location.href}catch(e){sameParent=false}de.classList.add('framed')}
+/* Dentro do portfólio no celular, a moldura cresce até a altura toda do site e não rola por dentro.
+   Aí as animações presas à rolagem não teriam como andar, então o site fica estático e completo. */
+const STATIC=framed&&sameParent&&matchMedia('(hover: none)').matches;
+if(STATIC)de.classList.add('sc-static');
+
+/* ilustração de olho, gerada */
+let uid=0;
+const rot=(x,y,a)=>[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)];
+const rnd=i=>{const s=Math.sin(i*12.9898+4.1)*43758.5453;return s-Math.floor(s)};
+const f=n=>n.toFixed(1);
+const x0=24,y0=74,cx=100,cy=30,x2=176,y2=70,lc=104;
+const B=t=>[(1-t)**2*x0+2*(1-t)*t*cx+t*t*x2,(1-t)**2*y0+2*(1-t)*t*cy+t*t*y2];
+const D=t=>[2*(1-t)*(cx-x0)+2*t*(x2-cx),2*(1-t)*(cy-y0)+2*t*(y2-cy)];
+function lashes(s,upto){
+  const cnt=Math.round(s.n*(upto==null?1:upto));let L='',tip=null;
+  for(let i=0;i<cnt;i++){
+    const t=.04+.93*i/(s.n-1),[x,y]=B(t),[dx,dy]=D(t),m=Math.hypot(dx,dy);
+    const [ax,ay]=rot(dy/m,-dx/m,(t-.5)*1.9);
+    const pr=s.prof==='cat'?.42+1.05*t**1.7:s.prof==='doll'?.55+.6*Math.sin(Math.PI*t):.5+.55*Math.sin(Math.PI*t**1.3);
+    for(let j=0;j<s.fan;j++){
+      const r=rnd(i*7+j),len=s.len*pr*(.86+.28*r);
+      const [bx,by]=rot(ax,ay,(j-(s.fan-1)/2)*.14+(r-.5)*.08);
+      const qx=x+bx*len*.55,qy=y+by*len*.55;
+      let ex=bx*(1-s.curl*.8),ey=by*(1-s.curl*.8)-s.curl*1.1;const em=Math.hypot(ex,ey);ex/=em;ey/=em;
+      L+=`M${f(x)} ${f(y)}Q${f(qx)} ${f(qy)} ${f(qx+ex*len*.55)} ${f(qy+ey*len*.55)}`;
+      tip=[qx+ex*len*.55,qy+ey*len*.55];
+    }
+  }
+  return {L,tip};
+}
+function eye(s,o={}){
+  const id='g'+(uid++),ir=o.iris||['#8A5A3C','#4A2C1D','#24140C'];
+  const ext=lashes(s,o.upto),nat=o.under?lashes(o.under):null;
+  let W='';
+  for(let i=0;i<14;i++){const t=.18+.72*i/13,u=1-t,x=u*u*x2+2*u*t*100+t*t*x0,y=u*u*y2+2*u*t*lc+t*t*y0;W+=`M${f(x)} ${f(y)}l${f((.5-t)*-3)} ${f(3+3*Math.sin(Math.PI*t))}`}
+  const vb=o.vb||(o.brow?'4 0 196 116':'4 12 196 100');
+  let tw='';
+  if(o.tweezers&&ext.tip&&o.upto<1){const [tx,ty]=ext.tip;tw=`<g transform="translate(${f(tx)} ${f(ty)})"><path d="M0 0l34 -40M3 2l37 -38" stroke="#2D5D33" stroke-width="1.6" stroke-linecap="round"/><path d="M30 -35l10 -12M36 -33l9 -12" stroke="#6F6863" stroke-width="2.6" stroke-linecap="round"/></g>`}
+  return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="${id}" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="${ir[0]}"/><stop offset=".7" stop-color="${ir[1]}"/><stop offset="1" stop-color="${ir[2]}"/></radialGradient><clipPath id="${id}c"><path d="M${x0} ${y0}Q${cx} ${cy} ${x2} ${y2}Q100 ${lc} ${x0} ${y0}Z"/></clipPath></defs>`
+  +(o.brow?`<path d="M14 42Q100 -22 188 38" fill="none" stroke="#8E5B4B" stroke-width="5" stroke-linecap="round" opacity=".28"/>`:'')
+  +`<path d="M${x0} ${y0}Q${cx} ${cy} ${x2} ${y2}Q100 ${lc} ${x0} ${y0}Z" fill="#FBF6F3"/>`
+  +`<g clip-path="url(#${id}c)"><circle cx="100" cy="64" r="24" fill="url(#${id})"/><circle cx="100" cy="64" r="10" fill="#120A08"/><circle cx="92" cy="56" r="4" fill="#fff" opacity=".9"/><path d="M${x0} ${y0}Q${cx} ${cy} ${x2} ${y2}" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="10"/></g>`
+  +`<path d="M${x0} ${y0}Q100 ${lc} ${x2} ${y2}" fill="none" stroke="#9C6B5B" stroke-width="1.2" opacity=".7"/>`
+  +`<path d="${W}" stroke="#2A1A17" stroke-width=".7" stroke-linecap="round" fill="none" opacity=".8"/>`
+  +(nat?`<path d="${nat.L}" stroke="#3A2620" stroke-width=".9" stroke-linecap="round" fill="none" opacity=".75"/>`:'')
+  +`<path d="${ext.L}" stroke="#16100F" stroke-width="${s.w}" stroke-linecap="round" fill="none"/>`
+  +`<path d="M${x0} ${y0}Q${cx} ${cy} ${x2} ${y2}" fill="none" stroke="#1A1110" stroke-width="2.4" stroke-linecap="round"/>${tw}</svg>`;
+}
+const T=[
+ {k:'fox',n:'Fox Eyes',d:'Fios que sobem para o canto de fora e alongam o olhar, como um delineado puxadinho.',dur:'2h30',p:220,man:120,img:'fox-eyes-01',alt:'Close de um olho com extensão de cílios Fox Eyes',s:{n:52,len:18,curl:.5,fan:2,w:.85,prof:'cat'}},
+ {k:'bon',n:'Boneca 5D',d:'Leques de cinco fios bem finos, mais longos no centro, para um olhar aberto e cheio.',dur:'3h',p:240,man:130,img:'boneca-5d-01',alt:'Close de um olho com efeito boneca 5D',s:{n:56,len:18,curl:.62,fan:4,w:.62,prof:'doll'}},
+ {k:'br',n:'Brasileiro',d:'Fios em Y que preenchem o olhar com leveza. Marcado no dia a dia, sem pesar.',dur:'2h30',p:180,man:100,img:'volume-brasileiro-01',alt:'Close de um olho com volume brasileiro preto',s:{n:54,len:17,curl:.5,fan:2,w:.95}},
+ {k:'brm',n:'Brasileiro marrom',d:'O mesmo volume brasileiro em fio marrom. Fica natural em quem tem pele e cabelos claros.',dur:'2h30',p:190,man:100,img:'brasileiro-marrom-01',alt:'Close de um olho com volume brasileiro em fio marrom',s:{n:50,len:15,curl:.45,fan:2,w:.9}},
+ {k:'sir',n:'Sirena',d:'Volume com pontas mais marcadas e efeito molhado, que lembra cílio de sereia.',dur:'2h30',p:200,man:110,img:'volume-sirena-01',alt:'Close de um olho com volume sirena',s:{n:54,len:17,curl:.55,fan:3,w:.7}},
+ {k:'d5m',n:'5D marrom',d:'Densidade do 5D com o fio marrom, para um volume que não parece maquiagem.',dur:'3h',p:240,man:130,img:'5d-marrom-01',alt:'Close de um olho com volume 5D em fio marrom',s:{n:56,len:16,curl:.5,fan:4,w:.6}}
+];
+const NAME={fox:'Fox Eyes',bon:'Boneca 5D',br:'Volume brasileiro',brm:'Brasileiro marrom',sir:'Volume sirena',d5m:'5D marrom'};
+const NAT={n:30,len:10,curl:.12,fan:1,w:1.05};
+const brl=v=>'R$ '+v;
+const st={q:0,ans:[],tec:'',day:null,time:''};
+
+/* 1 topo */
+const PH=document.documentElement.dataset.fotos==='1';
+if($('heroEye'))$('heroEye').innerHTML=eye(T[1].s,{brow:1});
+
+
+/* 4 ápice: os cílios entram com a rolagem */
+const peak=document.querySelector('.peak'),big=$('bigEye'),meter=$('meter');
+const RU=T[2].s;let lastK=-1;
+const drawPeak=p=>{
+  const a=Math.min(1,Math.max(0,(p-.08)/.8)),k=Math.round(a*RU.n);
+  if(k===lastK)return;lastK=k;
+  const old=big.querySelector('svg');if(old)old.remove();
+  big.insertAdjacentHTML('afterbegin',eye(RU,{upto:k/RU.n,under:NAT,tweezers:1,vb:'0 4 200 108'}));
+  meter.textContent=k===0?'Cílios naturais':k>=RU.n?'Volume pronto':'Aplicando: '+Math.round(k/RU.n*100)+'%';
+};
+drawPeak(STATIC||RM?1:0);
+
+/* 5 técnicas */
+$('rail').innerHTML=`<div class="lead-in"><h2>Escolha o seu efeito</h2><p class="lead">Seis efeitos, do natural ao bem marcado. Os preços já incluem os fios e o material.</p></div>`
+ +T.map((t,i)=>`<article class="tec" style="--i:${i}">${PH?`<div class="ph"><img src="img/${t.img}.jpg" alt="${t.alt}" loading="lazy"></div>`:''}<div class="in"><h3>${t.n}</h3><p>${t.d}</p><div class="meta"><span>${t.dur} de procedimento</span><b>${brl(t.p)}</b></div><p class="man">${t.man?'Manutenção a partir de '+brl(t.man):'Sem manutenção: refaz quando a curva cair'}</p><button class="btn" data-book="${t.k}">Agendar ${t.n.toLowerCase()}</button></div></article>`).join('')
+ +`<div class="close-note"><h3>Ainda na dúvida?</h3><p>Três perguntas e a gente indica a técnica que combina com você.</p><a class="btn light" href="#quiz">Fazer o quiz</a></div>`;
+
+/* 6 quiz */
+const Q=[
+ {q:'Que resultado você quer ver no espelho?',o:[['Natural, parecendo meu cílio',{brm:2,br:1}],['Alongado, puxando para o canto',{fox:3,sir:1}],['Cheio e aberto, de boneca',{bon:3,d5m:1}]]},
+ {q:'Como é a sua maquiagem no dia a dia?',o:[['Quase não uso',{brm:1,d5m:1}],['Rímel e pronto',{br:2,sir:1}],['Amo um delineado',{fox:2,sir:1}]]},
+ {q:'Como é o seu tom de cabelo e sobrancelha?',o:[['Escuro',{br:1,bon:1,fox:1}],['Claro ou castanho claro',{brm:2,d5m:2}],['Tanto faz, quero impacto',{bon:2,sir:1}]]}
+];
+const why={fox:'Você gosta de olhar alongado. O Fox Eyes puxa o canto de fora e dispensa o delineador.',bon:'Você quer um olhar aberto e cheio. O Boneca 5D dá volume no centro e deixa os olhos maiores.',br:'Você quer presença sem exagero. O volume brasileiro marca e continua leve no dia a dia.',brm:'Você quer algo bem natural. O fio marrom some no seu tom e só deixa o olhar mais bonito.',sir:'Você quer um toque diferente. O sirena tem pontas marcadas e um efeito molhado delicado.',d5m:'Você quer volume que não pareça maquiagem. O 5D marrom é cheio e ainda assim suave.'};
+const drawQ=()=>{
+  const steps=`<div class="steps">${Q.map((_,i)=>`<span class="${i<=st.q?'on':''}"></span>`).join('')}</div>`;
+  if(st.q<Q.length){
+    const q=Q[st.q];
+    $('qBox').innerHTML=`${steps}<p class="note">Qual técnica combina com você? Pergunta ${st.q+1} de ${Q.length}</p><h2>${q.q}</h2><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-o="${i}">${o[0]}</button>`).join('')}</div>${st.q?'<button class="small" data-back>Voltar</button>':''}`;
+  }else{
+    const sc={};st.ans.forEach((a,i)=>Object.entries(Q[i].o[a][1]).forEach(([k,v])=>sc[k]=(sc[k]||0)+v));
+    const t=T.reduce((b,t)=>(sc[t.k]||0)>(sc[b.k]||0)?t:b,T[0]);
+    $('qBox').innerHTML=`${steps}<p class="note">Sua técnica ideal</p><h2>${NAME[t.k]}</h2><p class="lead">${why[t.k]}</p><p style="margin-top:10px">${t.dur} de procedimento, <b>${brl(t.p)}</b></p><div class="ctas" style="margin-top:20px"><button class="btn" data-book="${t.k}">Agendar ${NAME[t.k].toLowerCase()}</button><button class="small" data-redo>Refazer o quiz</button></div>`;
+  }
+};
+drawQ();
+$('qBox').addEventListener('click',e=>{
+  const o=e.target.closest('[data-o]');
+  if(o){st.ans[st.q]=+o.dataset.o;st.q++;drawQ();say('quiz2')}
+  if(e.target.closest('[data-back]')){st.q--;drawQ()}
+  if(e.target.closest('[data-redo]')){st.q=0;st.ans=[];drawQ()}
+});
+
+
+/* 7 galeria, só com fotos */
+if(PH){
+  const G=[['fox-eyes-02','Fox Eyes'],['boneca-5d-02','Boneca 5D'],['fox-eyes-03','Fox Eyes suave'],['volume-brasileiro-01','Volume brasileiro'],['volume-sirena-01','Volume sirena'],['brasileiro-marrom-01','Brasileiro marrom']];
+  $('gal').innerHTML=G.map(g=>`<figure><div class="ph"><img src="img/${g[0]}.jpg" alt="Close de um olho com ${g[1].toLowerCase()}" loading="lazy"></div><figcaption>${g[1]}</figcaption></figure>`).join('');
+  $('galeria').hidden=false;
+  $('studioPh').hidden=false;
+}
+
+/* 8 cuidados */
+const SEG=[[0,1,'Dia 0','Primeiras 24 horas','Sem água, vapor ou sauna, para a cola firmar.',1],[1,15,'Dias 1 a 15','Fios firmes','Penteie com a escovinha todas as manhãs.',0],[15,20,'Dias 15 a 20','Hora da manutenção','A gente repõe os fios que caíram no ciclo natural.',1],[20,30,'Dias 20 a 30','Fios caindo','Depois de 30 dias, já é preciso uma aplicação nova.',0]];
+$('track').innerHTML=SEG.map(x=>`<li class="${x[5]?'hot':''}"><span class="when">${x[2]}</span><div class="what"><b>${x[3]}</b><span>${x[4]}</span></div><span class="bar" aria-hidden="true"><i style="left:${x[0]/30*100}%;width:${Math.max(2.5,(x[1]-x[0])/30*100)}%"></i></span></li>`).join('');
+
+/* 9 dúvidas */
+$('faq').innerHTML=[
+ ['Dói colocar extensão de cílios?','Não. Você fica de olhos fechados o tempo todo e os fios são colados no seu cílio, não na pele. O mais comum é sentir sono.'],
+ ['A extensão estraga os cílios naturais?','Quando o peso de cada fio respeita o seu cílio e a manutenção é feita no prazo, os fios naturais seguem o ciclo normal deles.'],
+ ['Quanto tempo dura?','Os cílios naturais caem e nascem o tempo todo, e a extensão cai junto. Por isso a manutenção é feita entre 15 e 20 dias.'],
+ ['Posso usar rímel por cima?','Não precisa, e o rímel comum deixa resíduo na cola. Se quiser um toque a mais, peça uma curva mais aberta na manutenção.'],
+ ['E se eu precisar remarcar?','Sem problema. Avise com 24 horas de antecedência pelo WhatsApp e a gente encontra outro horário.'],
+ ['Quais formas de pagamento?','Pix, cartão de débito e cartão de crédito em até 3 vezes.']
+].map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('');
+
+/* 10 agendamento */
+const HOR=['9h','10h30','13h','14h30','16h','17h30'];
+const DIAS=['dom','seg','ter','qua','qui','sex','sáb'];
+const days=[];{const d=new Date();d.setHours(12,0,0,0);while(days.length<12){d.setDate(d.getDate()+1);if(d.getDay()>1)days.push(new Date(d))}}
+const fmt=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const busy=(d,h)=>rnd(d.getDate()*31+h+d.getMonth())<.3;
+const TEC=[...T.map(t=>[t.k,NAME[t.k]]),['man','Manutenção']];
+const msg=()=>{const t=TEC.find(x=>x[0]===st.tec)[1],d=days[st.day],n=$('bName').value.trim();return `Olá! ${n?'Sou '+n+' e q':'Q'}uero agendar ${t} no dia ${fmt(d)} (${DIAS[d.getDay()]}), às ${st.time}.`};
+const drawSum=()=>{
+  const t=TEC.find(x=>x[0]===st.tec),d=st.day!==null?days[st.day]:null,ok=t&&d&&st.time;
+  let mn='';
+  if(t&&d){mn=st.tec==='lift'?`Lifting em ${fmt(d)}: o próximo fica bom entre <b>${fmt(add(d,42))}</b> e <b>${fmt(add(d,56))}</b>.`:`Sua manutenção ideal fica entre <b>${fmt(add(d,15))}</b> e <b>${fmt(add(d,20))}</b>. A gente avisa pelo WhatsApp.`}
+  const href=ok?'https://wa.me/?text='+encodeURIComponent(msg()):'#agendar';
+  $('sum').innerHTML=`<h3>Resumo</h3><dl><dt>Técnica</dt><dd>${t?t[1]:'a escolher'}</dd><dt>Dia</dt><dd>${d?DIAS[d.getDay()]+', '+fmt(d):'a escolher'}</dd><dt>Horário</dt><dd>${st.time||'a escolher'}</dd></dl>${mn?`<div class="mn">${mn}</div>`:''}<a class="btn light" id="go" href="${href}" target="_blank" rel="noopener" aria-disabled="${!ok}">Enviar pelo WhatsApp</a>${ok?`<div class="msg" id="msgTxt"></div><button class="chip" id="cp" style="background:transparent;color:#F2E7D1;border-color:#4C7353">Copiar mensagem</button><p class="note">Projeto conceito: o botão abre o WhatsApp com a mensagem pronta, sem número de estúdio.</p>`:'<p class="note">Escolha técnica, dia e horário para liberar o envio.</p>'}`;
+  if(ok)$('msgTxt').textContent=msg();
+};
+const draw=()=>{
+  $('bTec').innerHTML=TEC.map(([k,n])=>`<button class="chip" data-tec="${k}" aria-pressed="${st.tec===k}">${n}</button>`).join('');
+  {const M=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],a=M[days[0].getMonth()],b=M[days[days.length-1].getMonth()];$('bMonth').textContent=(a===b?a:a+' e '+b)+', de terça a sábado'}
+  $('bDays').innerHTML=days.map((d,i)=>`<button class="day" data-day="${i}" aria-pressed="${st.day===i}" aria-label="${DIAS[d.getDay()]} ${fmt(d)}"><span>${DIAS[d.getDay()]}</span><b>${d.getDate()}</b></button>`).join('');
+  if(st.day!==null){const d=days[st.day];$('bTimes').innerHTML=HOR.map((h,i)=>`<button class="chip" data-time="${h}" aria-pressed="${st.time===h}" ${busy(d,i)?'disabled aria-label="'+h+' ocupado"':''}>${h}</button>`).join('')}
+  drawSum();
+};
+draw();
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-book]');
+  if(b){st.tec=b.dataset.book;draw();$('agendar').scrollIntoView();return}
+  const tc=e.target.closest('[data-tec]');if(tc){st.tec=tc.dataset.tec;draw();return}
+  const dy=e.target.closest('[data-day]');if(dy){st.day=+dy.dataset.day;st.time='';draw();return}
+  const tm=e.target.closest('[data-time]');if(tm){st.time=tm.dataset.time;draw();say('pronto');return}
+  if(e.target.id==='cp'){const btn=e.target;try{navigator.clipboard.writeText(msg()).then(()=>btn.textContent='Copiada',()=>btn.textContent='Não foi possível copiar')}catch(err){btn.textContent='Não foi possível copiar'}}
+});
+$('bName').addEventListener('input',()=>{if($('msgTxt')){$('msgTxt').textContent=msg();$('go').href='https://wa.me/?text='+encodeURIComponent(msg())}});
+
+/* Íris: desce num fio de cílio junto com a rolagem e comenta cada parte */
+const TIPS={topo:'Oi, eu sou a Íris. Vou descendo com você.',dor:'Conhece essa rotina? Eu também conhecia.',estudio:'Aqui é só você e eu, sem fila.',fio:'Olha eu trabalhando: um fio em cada cílio.',tecnicas:'O Fox Eyes alonga o canto de fora do olhar.',quiz:'Três perguntas e eu te digo a técnica.',quiz2:'Boa escolha. Mais uma?',cuidados:'24 horas sem molhar, combinado?',duvidas:'Pode perguntar, eu adoro dúvida.',agendar:'Escolha o horário que eu já te espero.',pronto:'Anotado. Agora é só enviar.',fim:'Até já'};
+const iris=$('iris'),bubble=$('irisSay'),small=matchMedia('(max-width: 760px)');
+let gone=false;try{gone=localStorage.getItem('iris-off')==='1'}catch(e){}
+if(gone)iris.classList.add('gone');
+let tipKey='',hideT=0;
+const say=k=>{if(gone||!TIPS[k])return;tipKey=k;bubble.textContent=TIPS[k];bubble.classList.add('on');clearTimeout(hideT);hideT=setTimeout(()=>bubble.classList.remove('on'),small.matches?2600:4200)};
+$('irisBtn').addEventListener('click',()=>{if(bubble.classList.contains('on'))bubble.classList.remove('on');else say(tipKey||'topo')});
+$('irisHide').addEventListener('click',()=>{gone=true;iris.classList.add('gone');try{localStorage.setItem('iris-off','1')}catch(e){}});
+const zones=[...document.querySelectorAll('[data-iris]')];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&en.target.dataset.iris!==tipKey)say(en.target.dataset.iris)})},{rootMargin:'-45% 0px -45% 0px'});
+zones.forEach(z=>io.observe(z));
+let sway=0,vel=0,lastY=scrollY;
+const tick=()=>{
+  const max=Math.max(1,de.scrollHeight-innerHeight),pr=Math.min(1,Math.max(0,scrollY/max));
+  const top=small.matches?70:84,bottom=innerHeight-(small.matches?190:220);
+  const drop=RM?bottom:top+(bottom-top)*pr;
+  iris.style.setProperty('--drop',drop.toFixed(1)+'px');
+  if(!RM){const dy=scrollY-lastY;lastY=scrollY;vel+=(Math.max(-40,Math.min(40,dy))*.25-vel)*.2;sway+=(vel-sway)*.12;iris.style.setProperty('--sway',(-sway).toFixed(2)+'deg')}
+  if(!STATIC){const p=parseFloat(peak.style.getPropertyValue('--sc-p'));if(!isNaN(p))drawPeak(RM?1:p)}
+  requestAnimationFrame(tick);
+};
+requestAnimationFrame(tick);
+setTimeout(()=>say('topo'),900);
+
+if(!STATIC){de.classList.add('sc-on');ScrollCraft.mount(document.body)}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

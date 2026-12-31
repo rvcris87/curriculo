@@ -51,7 +51,7 @@ export function About() {
                 </span>
               </div>
             )}
-            <span className="absolute bottom-5 left-5 rounded-full bg-ink px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-widest text-brand">
+            <span className="absolute bottom-5 left-5 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-brand">
               Recife · PE
             </span>
           </div>

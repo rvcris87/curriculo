@@ -40,10 +40,6 @@ export function FAQ() {
       <div className="mx-auto grid max-w-7xl gap-12 px-4 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
-            <div className="mb-4 flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-background">
-              <span className="h-2 w-2 rounded-full bg-background" />
-              Dúvidas
-            </div>
             <h2 className="font-display text-6xl uppercase leading-[0.9] tracking-tight md:text-8xl">
               Perguntas antes de <span className="text-background">fechar</span>
             </h2>
@@ -56,7 +52,7 @@ export function FAQ() {
               )}
               target="_blank"
               rel="noreferrer"
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-background px-6 py-3 text-sm font-bold text-white transition hover:scale-[1.03]"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-background px-6 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90 active:scale-[0.98]"
             >
               <MessageCircle className="h-4 w-4" />
               Perguntar no WhatsApp
@@ -74,9 +70,6 @@ export function FAQ() {
                   aria-expanded={open}
                   className="flex w-full items-center gap-5 py-6 text-left"
                 >
-                  <span className="font-display text-3xl leading-none text-background">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
                   <span className="flex-1 text-lg font-semibold md:text-xl">
                     {f.q}
                   </span>

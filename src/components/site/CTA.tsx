@@ -19,14 +19,10 @@ export function CTA() {
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-brand px-6 py-14 text-ink md:px-14 md:py-20"
       >
-        <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-background" />
-          Vamos conversar
-        </div>
 
         <h2
-          className="mt-6 font-display uppercase leading-[0.88] tracking-tight"
-          style={{ fontSize: "clamp(3.2rem, 9vw, 8.5rem)" }}
+          className="font-display uppercase leading-[0.88] tracking-tight"
+          style={{ fontSize: "clamp(3rem, 7vw, 6rem)" }}
         >
           Seu negócio
           <br />
@@ -46,7 +42,7 @@ export function CTA() {
               href={WA_HREF}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-background px-8 py-4 text-base font-bold text-white transition hover:scale-[1.03]"
+              className="inline-flex items-center gap-2 rounded-full bg-background px-8 py-4 text-base font-bold text-white transition-opacity hover:opacity-90 active:scale-[0.98]"
             >
               <MessageCircle className="h-5 w-5" />
               Pedir orçamento

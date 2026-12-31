@@ -21,7 +21,7 @@ export function Footer() {
           {/* Identidade e Descrição */}
           <div className="sm:col-span-12 md:col-span-5 lg:col-span-4 space-y-5">
             <div className="flex items-center gap-3">
-              <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-brand to-brand-3 text-primary-foreground font-bold shadow-lg">
+              <div className="grid h-10 w-10 place-items-center rounded-xl bg-brand text-ink font-bold">
                 CR
               </div>
               <div>
@@ -115,7 +115,7 @@ function SocialLink({
       href={href}
       target="_blank"
       rel="noreferrer"
-      className={`inline-flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition-all ${
+      className={`inline-flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
         highlight
           ? "bg-brand text-ink hover:opacity-90 border border-brand"
           : "glass hover:bg-white/10 text-muted-foreground hover:text-foreground border border-transparent"

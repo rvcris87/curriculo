@@ -36,6 +36,20 @@ export const projects: Project[] = [
     url: "/demos/lumi-estetica",
   },
   {
+    id: "iris-lash",
+    title: "Íris Lash Studio",
+    tipo: "Landing page",
+    nicho: "Beleza e cílios",
+    description:
+      "Estúdio de cílios com animação de rolagem: os fios são aplicados um a um enquanto você rola, e a Íris, mascote da marca, desce a tela junto.",
+    destaques: [
+      "Cílios aplicados com a rolagem",
+      "Quiz que indica a técnica",
+      "Agendamento pelo WhatsApp",
+    ],
+    url: "/demos/iris-lash/index.html",
+  },
+  {
     id: "dom-barbearia",
     title: "Dom Barbearia",
     tipo: "Landing page",

@@ -5,6 +5,7 @@ import { waLink } from "@/lib/contact";
 const links = [
   { href: "#portfolio", label: "Portfólio" },
   { href: "#servicos", label: "Serviços" },
+  { href: "#ia", label: "IA" },
   { href: "#metodo", label: "Método" },
   { href: "#sobre", label: "Sobre" },
   { href: "#faq", label: "FAQ" },
@@ -24,18 +25,18 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-[padding] duration-300 ${
         scrolled ? "py-3" : "py-5"
       }`}
     >
       <div className="mx-auto max-w-7xl px-4">
         <div
-          className={`flex items-center justify-between rounded-2xl px-4 py-3 transition-all ${
+          className={`flex items-center justify-between rounded-2xl px-4 py-3 transition-[background-color,box-shadow] ${
             scrolled ? "glass-strong card-shadow" : "glass"
           }`}
         >
           <a href="#inicio" className="flex items-center gap-2">
-            <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand to-brand-3 text-primary-foreground font-bold">
+            <div className="grid h-9 w-9 place-items-center rounded-xl bg-brand text-ink font-bold">
               CR
             </div>
             <div className="hidden sm:block">

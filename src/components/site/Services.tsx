@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Plus } from "lucide-react";
+import { ArrowUpRight, Check, Clock, Plus } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
 import { waLink } from "@/lib/contact";
 
@@ -95,13 +95,13 @@ export function Services() {
               }`}
             >
               {p.destaque && (
-                <span className="absolute -top-3 left-7 rounded-full bg-ink px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-brand">
+                <span className="absolute -top-3 left-7 rounded-full bg-ink px-3 py-1 text-xs font-semibold text-brand">
                   Mais escolhido
                 </span>
               )}
               {p.lancamento && (
-                <span className="absolute -top-3 right-6 rotate-3 rounded-full bg-brand px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-ink">
-                  🔥 Lançamento · {p.lancamento.vagas} vagas
+                <span className="absolute -top-3 right-6 rotate-3 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-ink">
+                  Lançamento, {p.lancamento.vagas} vagas
                 </span>
               )}
 
@@ -116,7 +116,7 @@ export function Services() {
 
               <div className="mt-6">
                 <div
-                  className={`text-xs ${p.destaque ? "text-ink/60" : "text-white/60"}`}
+                  className={`text-xs ${p.destaque ? "text-ink/70" : "text-white/75"}`}
                 >
                   {p.lancamento ? "preço de lançamento" : p.prefixo}
                 </div>
@@ -125,7 +125,7 @@ export function Services() {
                     <span className="font-display text-6xl leading-none text-brand">
                       R$ {p.lancamento.preco}
                     </span>
-                    <span className="pb-1 text-lg text-white/50 line-through">
+                    <span className="pb-1 text-lg text-white/75 line-through">
                       R$ {p.preco}
                     </span>
                   </div>
@@ -148,9 +148,9 @@ export function Services() {
                 }`}
               >
                 <span
-                  className={`rounded-full px-3 py-1 ${p.destaque ? "bg-ink/10" : "bg-white/10"}`}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 ${p.destaque ? "bg-ink/10" : "bg-white/10"}`}
                 >
-                  ⏱ {p.prazo}
+                  <Clock className="h-3.5 w-3.5" /> {p.prazo}
                 </span>
                 <a
                   href={`#projeto-${p.exemploId}`}
@@ -185,7 +185,7 @@ export function Services() {
                 )}
                 target="_blank"
                 rel="noreferrer"
-                className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full py-3.5 text-sm font-bold transition hover:scale-[1.02] ${
+                className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full py-3.5 text-sm font-bold transition ${
                   p.destaque ? "bg-ink text-white" : "bg-brand text-ink"
                 }`}
               >
@@ -230,15 +230,15 @@ export function Services() {
                 <span className="font-display text-5xl leading-none">
                   R$ 150
                 </span>
-                <span className="text-sm text-ink/60">/mês</span>
+                <span className="text-sm text-ink/70">/mês</span>
               </div>
-              <span className="text-xs text-ink/60">opcional</span>
+              <span className="text-xs text-ink/70">opcional</span>
             </div>
           </div>
         </div>
 
         <p className="mt-6 text-xs text-muted-foreground">
-          Pagamento: 50% para começar e 50% na entrega · Pix ou cartão · Domínio
+          Pagamento: 50% para começar e 50% na entrega, por Pix ou cartão. Domínio
           .com.br (cerca de R$ 40/ano) pago direto pelo cliente.
         </p>
       </div>
