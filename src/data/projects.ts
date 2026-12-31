@@ -47,7 +47,7 @@ export const projects: Project[] = [
       "Quiz que indica a técnica",
       "Agendamento pelo WhatsApp",
     ],
-    url: "/demos/iris-lash/index.html",
+    url: "/demos/iris-lash",
   },
   {
     id: "dom-barbearia",

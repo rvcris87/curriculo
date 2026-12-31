@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Familjen+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="scrollcraft.css">
+<link rel="stylesheet" href="/demos/iris-lash/scrollcraft.css">
 <style>
 :root{
 --sc-canvas:#F2E7D1;--sc-surface:#FFFFFF;--sc-ink:#1F2A20;--sc-ink-soft:#55604F;--sc-accent:#2D5D33;--sc-accent-ink:#FFFFFF;
@@ -284,7 +284,7 @@ html.sc-static .sc-stage,html:not(.sc-on) .sc-stage{position:relative;height:aut
 <ul class="minis"><li><b>Hora marcada</b>Só você, sem fila</li><li><b>Fios leves</b>Hipoalergênicos</li><li><b>Lembrete</b>Da manutenção</li></ul>
 </div>
 <div class="scene" role="img" aria-label="Close de um olho com extensão de cílios Fox Eyes">
-<div class="pl-arch"><img class="pl-photo" src="img/fox-eyes-01.jpg" alt="Close de um olho com extensão de cílios Fox Eyes"></div>
+<div class="pl-arch"><img class="pl-photo" src="/demos/iris-lash/img/fox-eyes-01.jpg" alt="Close de um olho com extensão de cílios Fox Eyes"></div>
 <div class="widget" aria-hidden="true">
 <div class="wtop"><span>Sua sessão</span><span class="chip">Horários livres</span></div>
 <div class="big">2h30<small>Fox Eyes</small></div>
@@ -307,7 +307,7 @@ html.sc-static .sc-stage,html:not(.sc-on) .sc-stage{position:relative;height:aut
 </section>
 
 <section class="studio" id="estudio" data-sc-act="flow" data-sc-drift="#F7F0E1" data-iris="estudio"><div class="w">
-<figure class="studio-ph" id="studioPh" hidden><img src="img/detalhe-aplicacao-01.jpg" alt="Pinça aplicando fios de extensão nos cílios, com protetor sob os olhos" loading="lazy"></figure>
+<figure class="studio-ph" id="studioPh" hidden><img src="/demos/iris-lash/img/detalhe-aplicacao-01.jpg" alt="Pinça aplicando fios de extensão nos cílios, com protetor sob os olhos" loading="lazy"></figure>
 <div class="sc-stack">
 <h2>Um estúdio de uma cadeira só</h2>
 <p class="lead">Cada horário é só seu. Sem salão cheio e sem pressa: luz suave, música baixa e atenção total ao desenho do seu olhar.</p>
@@ -433,7 +433,7 @@ html.sc-static .sc-stage,html:not(.sc-on) .sc-stage{position:relative;height:aut
 
 <div class="mbar"><a class="btn" href="#agendar">Agendar horário</a></div>
 
-<script src="scrollcraft.js"></script>
+<script src="/demos/iris-lash/scrollcraft.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),de=document.documentElement;
@@ -521,7 +521,7 @@ drawPeak(STATIC||RM?1:0);
 
 /* 5 técnicas */
 $('rail').innerHTML=`<div class="lead-in"><h2>Escolha o seu efeito</h2><p class="lead">Seis efeitos, do natural ao bem marcado. Os preços já incluem os fios e o material.</p></div>`
- +T.map((t,i)=>`<article class="tec" style="--i:${i}">${PH?`<div class="ph"><img src="img/${t.img}.jpg" alt="${t.alt}" loading="lazy"></div>`:''}<div class="in"><h3>${t.n}</h3><p>${t.d}</p><div class="meta"><span>${t.dur} de procedimento</span><b>${brl(t.p)}</b></div><p class="man">${t.man?'Manutenção a partir de '+brl(t.man):'Sem manutenção: refaz quando a curva cair'}</p><button class="btn" data-book="${t.k}">Agendar ${t.n.toLowerCase()}</button></div></article>`).join('')
+ +T.map((t,i)=>`<article class="tec" style="--i:${i}">${PH?`<div class="ph"><img src="/demos/iris-lash/img/${t.img}.jpg" alt="${t.alt}" loading="lazy"></div>`:''}<div class="in"><h3>${t.n}</h3><p>${t.d}</p><div class="meta"><span>${t.dur} de procedimento</span><b>${brl(t.p)}</b></div><p class="man">${t.man?'Manutenção a partir de '+brl(t.man):'Sem manutenção: refaz quando a curva cair'}</p><button class="btn" data-book="${t.k}">Agendar ${t.n.toLowerCase()}</button></div></article>`).join('')
  +`<div class="close-note"><h3>Ainda na dúvida?</h3><p>Três perguntas e a gente indica a técnica que combina com você.</p><a class="btn light" href="#quiz">Fazer o quiz</a></div>`;
 
 /* 6 quiz */
@@ -554,7 +554,7 @@ $('qBox').addEventListener('click',e=>{
 /* 7 galeria, só com fotos */
 if(PH){
   const G=[['fox-eyes-02','Fox Eyes'],['boneca-5d-02','Boneca 5D'],['fox-eyes-03','Fox Eyes suave'],['volume-brasileiro-01','Volume brasileiro'],['volume-sirena-01','Volume sirena'],['brasileiro-marrom-01','Brasileiro marrom']];
-  $('gal').innerHTML=G.map(g=>`<figure><div class="ph"><img src="img/${g[0]}.jpg" alt="Close de um olho com ${g[1].toLowerCase()}" loading="lazy"></div><figcaption>${g[1]}</figcaption></figure>`).join('');
+  $('gal').innerHTML=G.map(g=>`<figure><div class="ph"><img src="/demos/iris-lash/img/${g[0]}.jpg" alt="Close de um olho com ${g[1].toLowerCase()}" loading="lazy"></div><figcaption>${g[1]}</figcaption></figure>`).join('');
   $('galeria').hidden=false;
   $('studioPh').hidden=false;
 }
