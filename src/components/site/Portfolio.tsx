@@ -180,15 +180,37 @@ function EmbeddedProject({
       >
         {device === "desktop" ? (
           <div className="flex h-10 items-center gap-2 border-b border-white/[0.06] bg-white/[0.03] px-4">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/80" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]/80" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]/80" />
-            <span className="mx-auto max-w-[60%] truncate rounded-md bg-white/[0.06] px-4 py-1 font-mono text-[11px] text-white/75">
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#ff5f57]/80" />
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#febc2e]/80" />
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#28c840]/80" />
+            <span className="mx-auto min-w-0 max-w-[60%] truncate rounded-md bg-white/[0.06] px-4 py-1 font-mono text-[11px] text-white/75">
               {shownUrl}
             </span>
+            {live ? (
+              <button
+                onClick={onClose}
+                className="shrink-0 rounded-full bg-white px-3 py-1 text-[11px] font-bold text-ink transition-opacity hover:opacity-90"
+              >
+                Fechar site
+              </button>
+            ) : (
+              <span className="w-[74px] shrink-0" aria-hidden />
+            )}
           </div>
         ) : (
-          <div className="mx-auto mb-2 h-1.5 w-20 rounded-full bg-white/15" />
+          <div className="mb-2 flex h-6 items-center justify-center gap-2 px-2">
+            <span className="h-1.5 w-20 rounded-full bg-white/15" />
+            {live && (
+              <span className="absolute right-5 top-3">
+                <button
+                  onClick={onClose}
+                  className="shrink-0 rounded-full bg-white px-3 py-1 text-[11px] font-bold text-ink transition-opacity hover:opacity-90"
+                >
+                  Fechar site
+                </button>
+              </span>
+            )}
+          </div>
         )}
 
         <div
@@ -205,12 +227,6 @@ function EmbeddedProject({
                 title={`Site ${p.title}`}
                 className="block h-full w-full border-0"
               />
-              <button
-                onClick={onClose}
-                className="absolute right-3 top-3 rounded-full bg-black/85 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/15"
-              >
-                Fechar site
-              </button>
             </>
           ) : (
             <button
